@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast Pro | Premium Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-animate"></div>
+    
+    <main class="dashboard">
+        <aside class="sidebar">
+            <div class="search-wrapper">
+                <div class="search-bar-group">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="cityInput" placeholder=" " autocomplete="off">
+                    <label>Search City...</label>
+                    <button id="searchBtn">Update</button>
+                </div>
+                
+                <div class="quick-keywords">
+                    <button class="keyword-chip" onclick="updateWeather('London')">London</button>
+                    <button class="keyword-chip" onclick="updateWeather('New York')">New York</button>
+                    <button class="keyword-chip" onclick="updateWeather('Tokyo')">Tokyo</button>
+                </div>
+            </div>
+
+            <div class="current-weather">
+                <div class="date-container">
+                    <h2 id="currentDate">--</h2>
+                    <p id="currentTime">00:00</p>
+                </div>
+                <div class="main-display">
+                    <img src="https://openweathermap.org/img/wn/01d@4x.png" id="mainIcon" alt="weather">
+                    <h1 id="temp">--°C</h1>
+                    <p id="condition">Ready to Search</p>
+                </div>
+            </div>
+
+            <div class="location-footer">
+                <i class="fa-solid fa-location-dot"></i>
+                <span id="cityName">Enter a city</span>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <div class="header-nav">
+                <h3 class="section-title">Today's Highlights</h3>
+                <div class="unit-toggle">
+                    <span class="active">Celsius</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p class="label">Humidity</p>
+                    <h2 id="humidity">--%</h2>
+                    <div class="progress-container"><div id="humidBar" class="progress" style="width: 0%"></div></div>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Wind Speed</p>
+                    <h2 id="wind">-- km/h</h2>
+                    <p class="sub">Directional flow</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Visibility</p>
+                    <h2 id="visibility">-- km</h2>
+                    <p class="sub">Atmospheric clarity</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">5-Day Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
